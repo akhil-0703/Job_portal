@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-lg border-0" style="border-radius: 12px;">
+        <div class="card-body">
+            <h2 class="fw-bold mb-3" style="color: #2c3e50;">{{ job.title }}</h2>
+
+            <p class="text-muted mb-2">
+                📍 <strong>Location:</strong> {{ job.location }}
+            </p>
+            <p class="text-muted mb-3">
+                🏷 <strong>Category:</strong> {{ job.get_category_display }}
+            </p>
+
+            <hr>
+            <p class="mb-4" style="line-height: 1.6;">{{ job.description }}</p>
+
+            <div class="d-flex justify-content-start">
+                <a href="{% url 'apply_for_job' job.pk %}" class="btn btn-primary btn-lg px-4">
+                    Apply Now
+                </a>
+                <a href="{% url 'job_list' %}" class="btn btn-outline-secondary btn-lg ms-4">
+                    Back to Jobs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card shadow-lg p-4" style="border-radius: 15px;">
+    <h2 class="fw-bold mb-3" style="color: #2c3e50;">
+        📄 My Job Applications
+    </h2>
+    <hr>
+
+    {% if applications %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Resume</th>
+                        <th>Applied At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td class="fw-semibold">{{ app.job.title }}</td>
+                        <td>{{ app.job.location }}</td>
+                        <td>{{ app.job.get_category_display }}</td>
+                        <td>
+                            <a href="{{ app.resume.url }}" target="_blank" 
+                               class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                View Resume
+                            </a>
+                        </td>
+                        <td>{{ app.applied_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center" style="border-radius: 10px;">
+            You haven’t applied for any jobs yet.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
